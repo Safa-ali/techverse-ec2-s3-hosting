@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechVerse | Explore What's Next</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080e19;--panel:#101a2b;--text:#f1f5fa;
+  --muted:#9aa9bd;--cyan:#62e0df;--orange:#ffad70;
+}
+body{
+  font-family:Arial,sans-serif;background:var(--bg);
+  color:var(--text);line-height:1.6;
+}
+header{
+  max-width:1160px;margin:auto;padding:25px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid #253247;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:28px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--cyan)}
+.live{
+  border:1px solid #2e6570;padding:7px 12px;
+  border-radius:30px;color:var(--cyan);font-size:12px;
+}
+.container{max-width:1160px;margin:auto;padding:35px 24px}
+.eyebrow{
+  color:var(--cyan);font-size:12px;font-weight:bold;
+  letter-spacing:3px;text-transform:uppercase;
+}
+.hero{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  gap:50px;align-items:center;padding:70px 0 85px;
+}
+h1{
+  font-size:clamp(45px,6vw,76px);line-height:1.04;
+  letter-spacing:-4px;margin:20px 0;
+}
+h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);font-size:17px;max-width:520px}
+.button{
+  display:inline-block;margin-top:28px;padding:13px 22px;
+  background:var(--cyan);color:#08131c;border-radius:7px;
+  text-decoration:none;font-weight:bold;font-size:14px;
+}
+.art{
+  min-height:350px;border:1px solid #253b52;border-radius:20px;
+  background:
+  radial-gradient(circle at 50% 45%,#1a6570 0,#15364b 25%,transparent 56%),
+  linear-gradient(145deg,#14253b,#0b1322);
+  position:relative;overflow:hidden;display:grid;
+  place-items:center;
+}
+.orbit{
+  width:230px;height:230px;border:1px solid #62e0df88;
+  border-radius:50%;position:relative;
+  box-shadow:0 0 55px #62e0df22;
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border:1px solid #62e0df66;
+  border-radius:50%;inset:30px;transform:rotate(55deg);
+}
+.orbit:after{inset:-18px;transform:rotate(-35deg)}
+.core{
+  position:absolute;inset:65px;border-radius:50%;
+  background:linear-gradient(135deg,#62e0df,#3985b9);
+  display:grid;place-items:center;color:#071522;
+  font-size:38px;font-weight:900;
+}
+.art-tag{
+  position:absolute;bottom:23px;left:23px;
+  color:var(--cyan);font-size:11px;letter-spacing:2px;
+}
+.section-title{
+  display:flex;justify-content:space-between;align-items:end;
+  margin-bottom:25px;gap:15px;
+}
+h2{font-size:28px;letter-spacing:-1px}
+.section-title p{color:var(--muted);font-size:13px}
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.card{
+  background:var(--panel);border:1px solid #26364a;
+  border-radius:13px;padding:24px;min-height:210px;
+  transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.number{color:var(--orange);font-size:12px;letter-spacing:2px}
+.card h3{font-size:21px;margin:24px 0 9px}
+.card p{color:var(--muted);font-size:14px}
+.arrow{display:block;color:var(--cyan);margin-top:18px}
+.banner{
+  margin-top:65px;padding:28px;border-radius:14px;
+  background:linear-gradient(110deg,#17374a,#132033);
+  border:1px solid #2b5361;display:flex;
+  justify-content:space-between;align-items:center;gap:15px;
+}
+.banner p{color:var(--muted);font-size:14px}
+.banner strong{color:var(--cyan)}
+footer{
+  max-width:1160px;margin:55px auto 0;padding:25px 24px;
+  border-top:1px solid #253247;color:var(--muted);
+  font-size:12px;display:flex;justify-content:space-between;gap:15px;
+}
+@media(max-width:700px){
+  header{flex-wrap:wrap;gap:15px}
+  nav{gap:14px;order:3;width:100%;flex-wrap:wrap}
+  .hero{grid-template-columns:1fr;gap:30px;padding:45px 0}
+  .art{min-height:260px}
+  .cards{grid-template-columns:1fr}
+  .banner,footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TECH<span>VERSE.</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="live">● TECH EXPLORER</div>
+</header>
+
+<main class="container" id="home">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">THE FUTURE STARTS HERE</div>
+      <h1>Explore.<br>Imagine.<br><span>Evolve.</span></h1>
+      <p>
+        Technology never stands still. Discover the ideas,
+        innovations and digital revolutions shaping the world
+        of tomorrow.
+      </p>
+      <a class="button" href="#discover">Explore the universe ↗</a>
+    </div>
+
+    <div class="art">
+      <div class="orbit"><div class="core">TV</div></div>
+      <div class="art-tag">01 / BEYOND THE ORDINARY</div>
+    </div>
+  </section>
+
+  <section id="discover">
+    <div class="section-title">
+      <div>
+        <div class="eyebrow">THE KNOWLEDGE HUB</div>
+        <h2>What's shaping tomorrow?</h2>
+      </div>
+      <p>Three worlds. Endless possibilities.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="number">01 — INTELLIGENCE</div>
+        <h3>Artificial Intelligence</h3>
+        <p>
+          Explore intelligent systems, machine learning
+          and the technologies transforming everyday life.
+        </p>
+        <span class="arrow">Explore topic ↗</span>
+      </article>
+
+      <article class="card">
+        <div class="number">02 — CONNECTIVITY</div>
+        <h3>Cloud Computing</h3>
+        <p>
+          Discover the infrastructure making applications,
+          data and digital services accessible worldwide.
+        </p>
+        <span class="arrow">Explore topic ↗</span>
+      </article>
+
+      <article class="card">
+        <div class="number">03 — PROTECTION</div>
+        <h3>Cybersecurity</h3>
+        <p>
+          Learn how digital systems, networks and information
+          are protected in an increasingly connected world.
+        </p>
+        <span class="arrow">Explore topic ↗</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="banner" id="about">
+    <div>
+      <div class="eyebrow">A WORLD OF DISCOVERY</div>
+      <h2>Stay curious. Stay future-ready.</h2>
+      <p>Built to celebrate ideas, innovation and technology.</p>
+    </div>
+    <strong>WELCOME TO TECHVERSE.</strong>
+  </section>
+</main>
+
+<footer>
+  <div>© 2026 TECHVERSE. All rights reserved.</div>
+  <div>Hosted on Amazon EC2 · Powered by Nginx</div>
+</footer>
+
+</body>
+</html>
