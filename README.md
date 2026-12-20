@@ -142,25 +142,20 @@ The deployed website is **TechVerse**, a dark-themed technology discovery page f
 
 Place the five required assignment screenshots in the `screenshots/` folder using the exact filenames below.
 
-### 1. EC2 instance
+### 1. EC2 Instance
+![EC2 Instance](./01-EC2-Instance.png)
 
-![EC2 instance](screenshots/01-EC2-Instance.png)
+### 2. Security Group
+![Security Group](./02-Security-Group.png)
 
-### 2. Security group inbound rules
+### 3. TechVerse Website
+![TechVerse Website](./03-TechVerse-Website.png)
 
-![Security group inbound rules](screenshots/02-Security-Group.png)
+### 4. S3 Bucket
+![S3 Bucket](./04-S3-Bucket.png)
 
-### 3. TechVerse website hosted on EC2
-
-![TechVerse website](screenshots/03-TechVerse-Website.png)
-
-### 4. S3 bucket
-
-![S3 bucket](screenshots/04-S3-Bucket.png)
-
-### 5. Website backup files uploaded to S3
-
-![Uploaded S3 backup files](screenshots/05-S3-Uploaded-Files.png)
+### 5. Uploaded Files
+![Uploaded S3 Files](./05-S3-Uploaded-Files.png)
 
 ## Result
 
