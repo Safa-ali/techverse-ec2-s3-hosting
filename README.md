@@ -6,7 +6,7 @@ A static technology-discovery website hosted on **Amazon EC2 with Nginx**, with 
 
 ## Project overview
 
-TechVerse is a responsive, static website that introduces visitors to emerging technology topics, including Artificial Intelligence, Cloud Computing, and Cybersecurity. The website is served by Nginx running on an Amazon Linux 2023 EC2 instance. A copy of the website source and a ZIP archive are stored in an S3 bucket as backup files.
+TechVerse is a responsive static website introducing visitors to emerging technology topics, including Artificial Intelligence, Cloud Computing, and Cybersecurity. It is served by Nginx running on an Amazon Linux 2023 EC2 instance. A copy of the website source and a ZIP archive are stored in an S3 bucket as backup files.
 
 ## Objectives
 
@@ -19,17 +19,23 @@ TechVerse is a responsive, static website that introduces visitors to emerging t
 ## Architecture
 
 ```text
-                       HTTP (port 80)
-Website visitor  ---------------------------->  Amazon EC2 instance
-                                                  Amazon Linux 2023
-                                                  Nginx web server
-                                                  /usr/share/nginx/html/index.html
+Website visitor
+      |
+      | HTTP (port 80)
+      v
+Amazon EC2 instance
+  Amazon Linux 2023
+  Nginx web server
+  /usr/share/nginx/html/index.html
 
-Website backup files  ------------------------>  Amazon S3 bucket
-                     Uploaded through AWS Console  (backup storage)
+Website backup files
+      |
+      | Uploaded through the AWS Management Console
+      v
+Amazon S3 bucket (backup storage)
 ```
 
-The EC2 instance serves the live website. The S3 bucket stores backup copies of the website files. For this project, the backup files were uploaded to S3 through the AWS Management Console.
+The EC2 instance serves the live website. The S3 bucket stores backup copies of the website files. The backup files were uploaded to S3 through the AWS Management Console; no automatic EC2-to-S3 integration was configured.
 
 ## Technologies and AWS services
 
@@ -50,17 +56,17 @@ The EC2 instance serves the live website. The S3 bucket stores backup copies of 
 | Instance type | `t3.micro` |
 | Storage | 8 GiB EBS volume |
 | SSH key pair | `nginx-server-key` (`.pem`, stored locally) |
-| SSH inbound rule | TCP port 22, restricted to the user's IP address at setup |
+| SSH inbound rule | TCP port 22, restricted to the user's IP address during setup |
 | HTTP inbound rule | TCP port 80, IPv4 `0.0.0.0/0` |
 | Public IPv4 | Assigned for the website demonstration; released when the instance was stopped |
 
-**Instance-type note:** The supplied assignment brief lists `t2.micro`. The instance used for this implementation was `t3.micro`, which was the selected type in the AWS console during launch. This is a documented difference from the brief.
+**Instance-type note:** The supplied assignment brief lists `t2.micro`. This implementation used `t3.micro`, as selected in the AWS console during launch. This is a documented difference from the brief.
 
 ## Implementation
 
 ### 1. Launch the EC2 instance
 
-An EC2 instance was launched in the Mumbai Region using the Amazon Linux 2023 x86_64 AMI. A key pair was created for SSH access and a security group was configured with the required inbound rules.
+An EC2 instance was launched in the Mumbai Region using the Amazon Linux 2023 x86_64 AMI. A key pair was created for SSH access, and a security group was configured with the required inbound rules.
 
 ### 2. Connect to EC2
 
@@ -86,7 +92,7 @@ sudo systemctl status nginx
 
 The Nginx service status showed `active (running)`.
 
-### 4. Create the TechVerse website
+### 4. Create and serve the TechVerse website
 
 The website file was created at the Nginx document root:
 
@@ -94,23 +100,27 @@ The website file was created at the Nginx document root:
 /usr/share/nginx/html/index.html
 ```
 
-After creating or updating the file, Nginx was reloaded:
+Nginx was reloaded after the website file was updated:
 
 ```bash
 sudo systemctl reload nginx
 ```
 
-The local web server was checked with:
+The local web server was tested with:
 
 ```bash
 curl -I http://localhost
 ```
 
-The site was then opened in a browser using the EC2 public IPv4 address and the `http://` scheme.
+The website was then opened in a browser using the EC2 public IPv4 address with the `http://` scheme.
 
 ### 5. Create the S3 bucket and upload backups
 
 A general-purpose S3 bucket was created in the Mumbai Region. ACLs remained disabled, Block Public Access remained enabled, and default server-side encryption with Amazon S3 managed keys (SSE-S3) was retained.
+
+The bucket name created by the console was:
+
+`techverse-backup-safa-2026-486922095373-ap-south-1-an`
 
 The following backup objects were uploaded successfully:
 
@@ -130,11 +140,11 @@ The deployed website is **TechVerse**, a dark-themed technology discovery page f
 
 ## Evidence screenshots
 
-Add the five required assignment screenshots to the `screenshots/` folder using the filenames below. The images will appear here once they are committed to the repository.
+Place the five required assignment screenshots in the `screenshots/` folder using the exact filenames below.
 
 ### 1. EC2 instance
 
-![EC2 instance running](screenshots/01-EC2-Instance.png)
+![EC2 instance](screenshots/01-EC2-Instance.png)
 
 ### 2. Security group inbound rules
 
@@ -156,7 +166,7 @@ Add the five required assignment screenshots to the `screenshots/` folder using 
 
 The TechVerse static website was successfully served by Nginx on an Amazon EC2 instance and accessed through the instance's public IPv4 address during testing. The website source file and ZIP backup were successfully uploaded to Amazon S3.
 
-The EC2 instance was stopped after the demonstration to avoid leaving the compute instance running. The EBS volume and S3 objects were retained for the project evidence and backup.
+The EC2 instance was stopped after the demonstration. Its EBS volume and the S3 objects were retained for project evidence and backup. The public IPv4 address was released when the instance was stopped.
 
 ## Learning outcomes
 
@@ -187,5 +197,5 @@ techverse-ec2-s3-hosting/
 
 - The EC2 private key (`nginx-server-key.pem`) is not included in this repository.
 - Do not commit AWS access keys, passwords, OTPs, or other credentials.
-- Review screenshots before publishing and redact personal IP addresses and account-identifying details where appropriate.
-- The public IPv4 address was temporary and should not be treated as a permanent website URL.
+- Review screenshots before publishing. Redact personal IP addresses and account-identifying details where appropriate.
+- The public IPv4 address used for the demonstration was temporary and should not be treated as a permanent website URL.
